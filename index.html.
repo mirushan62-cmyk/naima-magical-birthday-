@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naima's Magical Birthday 🎀</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    background: linear-gradient(135deg, #ffc5df, #b9dfff, #f8d9f0);
+}
+.scene {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+.glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(255,255,255,0.35);
+    filter: blur(80px);
+    border-radius: 50%;
+    animation: glow 5s infinite alternate;
+}
+@keyframes glow {
+    from { transform: scale(0.8); }
+    to { transform: scale(1.5); }
+}
+h1 {
+    font-size: clamp(38px, 9vw, 65px);
+    color: white;
+    text-shadow: 0 0 20px #ff72b7;
+    animation: appear 2s ease;
+}
+.subtitle {
+    font-size: 19px;
+    margin-top: 18px;
+    color: #fff;
+}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 27px;
+    background: linear-gradient(45deg, #ff79b7, #a58bff);
+    color: white;
+    font-size: 16px;
+    margin: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #e99bc8;
+    transition: 0.3s;
+}
+button:active {
+    transform: scale(0.92);
+}
+.envelope {
+    font-size: 95px;
+    cursor: pointer;
+    margin: 35px;
+    animation: float 3s infinite ease-in-out;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+#letter {
+    display: none;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    line-height: 1.8;
+    animation: appear 1s;
+}
+#countdown {
+    margin-top: 25px;
+    font-size: 19px;
+    color: white;
+}
+.balloon {
+    position: fixed;
+    bottom: -120px;
+    font-size: 40px;
+    animation: rise linear infinite;
+    pointer-events: none;
+}
+@keyframes rise {
+    to {
+        transform: translateY(-120vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+.star {
+    position: fixed;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+.music {
+    position: fixed;
+    top: 15px;
+    right: 10px;
+    z-index: 10;
+    background: rgba(255,255,255,0.3);
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 10px;
+    color: white;
+}
+</style>
+</head>
+<body>
+<button class="music" onclick="toggleMusic()" id="musicButton">
+🎵 Music OFF
+</button>
+<audio id="birthdayMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<section class="scene">
+<div class="glow"></div>
+<p style="font-size:18px;">✨ A little universe made just for you ✨</p>
+<h1>Happy Birthday<br>Naima 🎀</h1>
+<p class="subtitle">
+Something magical is waiting for you...
+</p>
+<div class="envelope" onclick="openLetter()">💌</div>
+<div id="letter">
+<h2>Hey, Idiot! 💗</h2>
+<br>
+Today is your special day!
+<br>
+May your life always be filled with happiness,
+beautiful moments, laughter and endless blessings.
+<br><br>
+This little world was created especially for you.
+<br>
+Happy Birthday, Naima! 🎂
+</div>
+<div id="countdown"></div>
+
+Open Your Surprise 💌
+
+</section>
+<script>
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+}
+function toggleMusic() {
+    const music = document.getElementById("birthdayMusic");
+    const button = document.getElementById("musicButton");
+    if (music.paused) {
+        music.play();
+        button.innerHTML = "🎵 Music ON";
+    } else {
+        music.pause();
+        button.innerHTML = "🎵 Music OFF";
+    }
+}
+// Floating balloons
+const balloons = ["🎈", "🎀", "💗", "🦋", "🌸"];
+function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerHTML = balloons[Math.floor(Math.random() * balloons.length)];
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.animationDuration = (7 + Math.random() * 7) + "s";
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 15000);
+}
+setInterval(createBalloon, 900);
+// Twinkling stars
+for (let i = 0; i < 35; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = (8 + Math.random() * 15) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(star);
+}
+// December 23 countdown
+function updateCountdown() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let birthday = new Date(year, 11, 23, 0, 0, 0);
+    if (now > birthday) {
+        birthday = new Date(year + 1, 11, 23, 0, 0, 0);
+    }
+    const difference = birthday - now;
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+    document.getElementById("countdown").innerHTML =
+        "🎂 Birthday Countdown<br><br>" +
+        days + " Days : " +
+        hours + " Hours : " +
+        minutes + " Minutes : " +
+        seconds + " Seconds";
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+</body>
+</html>
